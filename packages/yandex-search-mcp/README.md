@@ -26,9 +26,19 @@ MCP server for [Yandex Search API](https://yandex.cloud/en/services/search-api) 
 - **Passages array** — separate text snippets for better processing
 - **Cached URLs** — links to Yandex cached versions when available
 
-### Setup
+### Compatibility
 
-Requires Node.js 20 or newer.
+- **Protocol eras** — the server serves both MCP generations from the same process. 2025-era clients
+  (`2024-10-07` … `2025-11-25`) connect with the usual `initialize` handshake; 2026-07-28 clients
+  negotiate through `server/discover`. Existing clients — Claude Desktop, Cursor, OpenCode v1 — keep
+  working unchanged.
+- **Pooled connections** — clients that share one server process between directories (OpenCode v2 with
+  `pool: true`) do so automatically, because the server answers the 2026-07-28 discovery probe. Clients
+  without pooling just get a regular stdio server; nothing changes for them.
+- **Node.js 20 or newer** — required by the v2 MCP SDK that speaks the 2026-07-28 revision. This is a
+  requirement of the machine running the server, not of the client.
+
+### Setup
 
 #### Step 1: Create Yandex Cloud Account
 
@@ -124,9 +134,20 @@ Online usage example: <a href="https://seyka.ru" target="_blank">seyka.ru</a>
 - **Массив passages** — отдельные текстовые фрагменты для лучшей обработки
 - **Кэшированные URL** — ссылки на кэшированные версии Яндекса
 
-### Настройка
+### Совместимость
 
-Требуется Node.js 20 или новее.
+- **Ревизии протокола** — сервер обслуживает оба поколения MCP из одного процесса. Клиенты 2025 года
+  (`2024-10-07` … `2025-11-25`) подключаются обычным `initialize`; клиенты 2026-07-28 — через
+  `server/discover`. Существующие клиенты (Claude Desktop, Cursor, OpenCode v1) продолжают работать
+  без изменений.
+- **Общие соединения** — клиенты, которые держат один процесс сервера на несколько каталогов
+  (OpenCode v2 с `pool: true`), делают это автоматически, потому что сервер отвечает на
+  discovery-запрос ревизии 2026-07-28. Клиентам без пулинга достаётся обычный stdio-сервер, для них
+  ничего не меняется.
+- **Node.js 20 или новее** — требование v2 MCP SDK, который умеет ревизию 2026-07-28. Это требование
+  к машине, где запускается сервер, а не к клиенту.
+
+### Настройка
 
 #### Шаг 1: Создание аккаунта Yandex Cloud
 
