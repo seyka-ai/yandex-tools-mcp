@@ -13,7 +13,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "start": "node src/index.mjs"
+    "start": "node src/index.mjs",
+    "test": "bun test"
   },
   "keywords": [
     "mcp",
@@ -41,10 +42,13 @@
   },
   "homepage": "https://github.com/seyka-ai/yandex-tools-mcp/tree/main/packages/yandex-search-mcp#readme",
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   },
   "dependencies": {
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.5.0",
     "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "^2.5.0"
   }
 }

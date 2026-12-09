@@ -28,6 +28,8 @@ MCP server for [Yandex Search API](https://yandex.cloud/en/services/search-api) 
 
 ### Setup
 
+Requires Node.js 20 or newer.
+
 #### Step 1: Create Yandex Cloud Account
 
 1. Go to [Yandex Cloud](https://cloud.yandex.com/) and create an account
@@ -123,6 +125,8 @@ Online usage example: <a href="https://seyka.ru" target="_blank">seyka.ru</a>
 - **Кэшированные URL** — ссылки на кэшированные версии Яндекса
 
 ### Настройка
+
+Требуется Node.js 20 или новее.
 
 #### Шаг 1: Создание аккаунта Yandex Cloud
 
