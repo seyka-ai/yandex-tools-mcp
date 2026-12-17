@@ -51,7 +51,10 @@ cd packages/yandex-direct-mcp && npm publish
 ### Package Structure
 ```
 packages/
-├── yandex-search-mcp/src/index.mjs     # Single-file MCP server (1 tool: search)
+├── yandex-search-mcp/
+│   ├── src/index.mjs                   # Single-file MCP server (1 tool: search)
+│   └── test/
+│       └── protocol.test.mjs           # bun test: protocol eras, tool schema
 ├── yandex-wordstat-mcp/
 │   ├── src/
 │   │   ├── index.mjs                   # MCP server (5 tools)
@@ -59,9 +62,11 @@ packages/
 │   └── test/
 │       └── conversions.test.mjs        # bun test for convert.mjs
 ├── yandex-webmaster-mcp/
-│   └── src/
-│       ├── index.mjs                   # MCP server (34 tools)
-│       └── auth.mjs                    # OAuth token exchange flow
+│   ├── src/
+│   │   ├── index.mjs                   # MCP server (34 tools)
+│   │   └── auth.mjs                    # OAuth token exchange flow
+│   └── test/
+│       └── endpoints.test.mjs          # bun test
 ├── yandex-metrika-mcp/
 │   └── src/
 │       ├── index.mjs                   # MCP server (44 tools)
@@ -80,11 +85,10 @@ packages/
 ```
 
 ### MCP Protocol Pattern
-All servers follow the same pattern:
-1. Import `@modelcontextprotocol/sdk` and `zod`
-2. Register tools with input schemas (Zod)
-3. Use `StdioServerTransport` for communication
-4. Return structured responses with `text` + optional `structuredContent`
+All servers register tools with Zod input schemas, serve over stdio, and return `text` content
+plus optional `structuredContent`. Two MCP SDK generations are in use:
+- **search**: v2 SDK (`@modelcontextprotocol/server`), `serveStdio(createServer)`, `z.object()` schemas
+- **wordstat, webmaster, metrika, direct**: v1 SDK (`@modelcontextprotocol/sdk`), `StdioServerTransport`
 
 ### Key Implementation Details
 
@@ -206,7 +210,7 @@ plugin.mcp.json               # MCP config for distribution (uses npx + ${VAR})
 claude --plugin-dir .
 ```
 
-**Local dev (unchanged):**
+**Local dev:**
 ```bash
 # Uses .mcp.json with --env-file=.env
 claude

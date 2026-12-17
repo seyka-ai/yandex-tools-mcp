@@ -16,13 +16,14 @@ Analyze competitors and find opportunities in Russian and CIS search markets.
 - `mcp__yandex-webmaster__get-popular-queries` - Compare user's site performance (requires Webmaster)
 - `mcp__yandex-webmaster__get-summary` - Get user's site health metrics (requires Webmaster)
 
-## Workflow
+## Which tool answers what
 
-1. **Search landscape**: Use `search` to find top 10-20 results for target keywords
-2. **Volume analysis**: Use `top-requests` to understand search demand
-3. **Trend analysis**: Use `dynamics` to see if market is growing
-4. **Regional opportunities**: Use `regions` to find high-affinity, underserved regions
-5. **Own position** (if Webmaster): Compare user's ranking vs competitors
+Use the tools the question needs; a full competitive analysis usually draws on all of them.
+- Who ranks for the target keywords (top 10-20 results): `search`
+- Search demand and related queries: `top-requests`
+- Whether the market is growing: `dynamics`
+- High-affinity, underserved regions: `regions`
+- How the user's site compares (only if Webmaster is configured): `get-popular-queries`, `get-summary`
 
 ## Analysis Framework
 
@@ -39,11 +40,3 @@ When analyzing competitors:
 - Highlight content gaps and opportunities clearly
 - Provide actionable recommendations
 - Include regional opportunities if relevant
-
-## Example Queries That Trigger This Skill
-
-- "Who ranks for [keyword] in Yandex?"
-- "Analyze competitors for [topic] in Russia"
-- "What content gaps exist for [topic]?"
-- "SERP analysis for [keyword]"
-- "Find ranking opportunities for [topic]"

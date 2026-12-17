@@ -16,13 +16,14 @@ Research keywords and search trends for Russian and CIS markets using Yandex too
 - `mcp__yandex-search__search` - See what currently ranks in Yandex for the keyword
 - `mcp__yandex-webmaster__get-popular-queries` - Check if user's site ranks for terms (requires Webmaster access)
 
-## Workflow
+## Which tool answers what
 
-1. **Get popular queries**: Start with `top-requests` to find related searches and volumes
-2. **Analyze trends**: Use `dynamics` to see if interest is growing or declining
-3. **Regional breakdown**: Use `regions` to find which areas have highest interest
-4. **SERP analysis** (optional): Use `search` to see current ranking content
-5. **Own site check** (if Webmaster configured): Check user's site performance for these terms
+Use the tools the question needs; a full keyword study usually draws on all of them.
+- Related searches and volumes: `top-requests`
+- Whether interest is growing or declining: `dynamics`
+- Where interest is highest: `regions`
+- What ranks today: `search`
+- How the user's own site performs (only if Webmaster is configured): `get-popular-queries`
 
 ## Output Guidelines
 
@@ -31,11 +32,3 @@ Research keywords and search trends for Russian and CIS markets using Yandex too
 - Highlight trend direction (growing, stable, declining) with percentage change
 - Show top 5-10 regions by volume and by affinity index
 - Include actionable insights based on the data
-
-## Example Queries That Trigger This Skill
-
-- "What are people searching for related to [topic] in Russia?"
-- "Research keywords for [topic] in Russian market"
-- "What's the search volume for [keyword] in Yandex?"
-- "Is [topic] trending in Russia?"
-- "Keyword analysis for [topic]"
