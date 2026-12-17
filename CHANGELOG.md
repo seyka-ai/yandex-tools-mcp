@@ -9,18 +9,37 @@ and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### yandex-search-mcp
 
 #### Changed
-- Migrated to the v2 SDK (`@modelcontextprotocol/server` 2.x) and serves the 2026-07-28 MCP
+- Migrated to the v2 MCP SDK (`@modelcontextprotocol/server` 2.6.0) and serves the 2026-07-28 MCP
   revision through `serveStdio`, so clients that share one server process between directories —
-  OpenCode's `pool: true` — can do so. 2025-era clients still connect through the same factory.
-- Requires Node.js 24 or newer.
-- `@modelcontextprotocol/server` 2.6.0.
+  OpenCode's `pool: true` — can do so. 2025-era clients still connect through the same factory
+  ([#9](https://github.com/seyka-ai/yandex-tools-mcp/pull/9), thanks @Yaski).
+- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
 
-### All packages
+### yandex-wordstat-mcp
 
 #### Changed
-- **Minimum Node.js is now 24** (`engines.node >=24.0.0`) for all five servers.
-- Dependencies updated: `@modelcontextprotocol/sdk` 1.32.3 (direct, metrika, webmaster, wordstat),
-  `@biomejs/biome` 2.6.11 (dev).
+- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
+- `@modelcontextprotocol/sdk` 1.32.3.
+
+### yandex-webmaster-mcp
+
+#### Changed
+- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
+- `@modelcontextprotocol/sdk` 1.32.3.
+
+### yandex-metrika-mcp
+
+#### Changed
+- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
+- `@modelcontextprotocol/sdk` 1.32.3.
+
+## 2026-12-17
+
+### yandex-direct-mcp — 1.2.0
+
+#### Changed
+- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
+- `@modelcontextprotocol/sdk` 1.32.3.
 
 ## 2026-10-28 (later)
 
