@@ -57,7 +57,7 @@
     },
     "packages/yandex-wordstat-mcp": {
       "name": "yandex-wordstat-mcp",
-      "version": "2.0.3",
+      "version": "2.1.0",
       "bin": {
         "yandex-wordstat-mcp": "src/index.mjs",
       },
