@@ -2,8 +2,8 @@
 
 import { createRequire } from 'node:module';
 import { domainToUnicode } from 'node:url';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
+import { McpServer } from '@modelcontextprotocol/server';
+import { serveStdio } from '@modelcontextprotocol/server/stdio';
 import { z } from 'zod';
 
 // Reported to MCP clients; read from package.json so it can't drift from releases.
@@ -244,49 +244,56 @@ async function search(query, options = {}) {
   return results.slice(0, maxResults);
 }
 
-const server = new McpServer({
-  name: 'yandex-search',
-  version,
-});
+function createServer() {
+  const server = new McpServer({
+    name: 'yandex-search',
+    version,
+  });
 
-server.registerTool(
-  'search',
-  {
-    title: 'Yandex Search',
-    description:
-      'Search the web using Yandex. Optimized for Russian and Cyrillic content but works for any language. Returns structured results with position, url, domain, title, headline (meta description), passages (text snippets array), snippet (combined text), size, lang, and cachedUrl.',
-    inputSchema: {
-      query: z.string().describe('Search query'),
-      maxResults: z.number().min(1).max(100).optional().describe('Maximum number of results (default: 10, max: 100)'),
-      includeImages: z.boolean().optional().describe('Include image URLs in results (default: false)'),
-      region: z.number().optional().describe('Region ID for localized results (e.g., 213 for Moscow)'),
-      page: z.number().min(0).optional().describe('Page number for pagination (default: 0)'),
-      familyMode: z
-        .enum(['FAMILY_MODE_NONE', 'FAMILY_MODE_MODERATE', 'FAMILY_MODE_STRICT'])
-        .optional()
-        .describe('Content filtering level (default: FAMILY_MODE_MODERATE)'),
+  server.registerTool(
+    'search',
+    {
+      title: 'Yandex Search',
+      description:
+        'Search the web using Yandex. Optimized for Russian and Cyrillic content but works for any language. Returns structured results with position, url, domain, title, headline (meta description), passages (text snippets array), snippet (combined text), size, lang, and cachedUrl.',
+      inputSchema: z.object({
+        query: z.string().describe('Search query'),
+        maxResults: z.number().min(1).max(100).optional().describe('Maximum number of results (default: 10, max: 100)'),
+        includeImages: z.boolean().optional().describe('Include image URLs in results (default: false)'),
+        region: z.number().optional().describe('Region ID for localized results (e.g., 213 for Moscow)'),
+        page: z.number().min(0).optional().describe('Page number for pagination (default: 0)'),
+        familyMode: z
+          .enum(['FAMILY_MODE_NONE', 'FAMILY_MODE_MODERATE', 'FAMILY_MODE_STRICT'])
+          .optional()
+          .describe('Content filtering level (default: FAMILY_MODE_MODERATE)'),
+      }),
     },
-  },
-  async ({ query, maxResults, includeImages, region, page, familyMode }) => {
-    const results = await search(query, {
-      maxResults,
-      includeImages,
-      region,
-      page,
-      familyMode,
-    });
+    async ({ query, maxResults, includeImages, region, page, familyMode }) => {
+      const results = await search(query, {
+        maxResults,
+        includeImages,
+        region,
+        page,
+        familyMode,
+      });
 
-    return {
-      content: [
-        {
-          type: 'text',
-          text: JSON.stringify({ query, totalResults: results.length, results }, null, 2),
-        },
-      ],
-    };
-  },
-);
+      return {
+        content: [
+          {
+            type: 'text',
+            text: JSON.stringify({ query, totalResults: results.length, results }, null, 2),
+          },
+        ],
+      };
+    },
+  );
 
-const transport = new StdioServerTransport();
-await server.connect(transport);
+  return server;
+}
+
+// serveStdio picks the protocol era per connection: it answers the 2026-07-28
+// `server/discover` probe (what clients such as OpenCode require before they
+// share one server process between directories, i.e. `pool: true`) and still
+// serves 2025-era clients through the same factory.
+serveStdio(createServer);
 console.error('Yandex Search MCP server running on stdio');

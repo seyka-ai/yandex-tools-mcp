@@ -4,6 +4,16 @@ All notable changes to the packages in this monorepo are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## Unreleased
+
+### yandex-search-mcp
+
+#### Changed
+- Migrated to the v2 SDK (`@modelcontextprotocol/server` 2.x) and serves the 2026-07-28 MCP
+  revision through `serveStdio`, so clients that share one server process between directories —
+  OpenCode's `pool: true` — can do so. 2025-era clients still connect through the same factory.
+- Requires Node.js 20 or newer (the v2 SDK's minimum).
+
 ## 2026-10-28 (later)
 
 ### yandex-direct-mcp — 1.1.1
