@@ -35,8 +35,7 @@ MCP server for [Yandex Search API](https://yandex.cloud/en/services/search-api) 
 - **Pooled connections** — clients that share one server process between directories (OpenCode v2 with
   `pool: true`) do so automatically, because the server answers the 2026-07-28 discovery probe. Clients
   without pooling just get a regular stdio server; nothing changes for them.
-- **Node.js 20 or newer** — required by the v2 MCP SDK that speaks the 2026-07-28 revision. This is a
-  requirement of the machine running the server, not of the client.
+- **Node.js 24 or newer** — a requirement of the machine running the server, not of the client.
 
 ### Setup
 
@@ -144,8 +143,7 @@ Online usage example: <a href="https://seyka.ru" target="_blank">seyka.ru</a>
   (OpenCode v2 с `pool: true`), делают это автоматически, потому что сервер отвечает на
   discovery-запрос ревизии 2026-07-28. Клиентам без пулинга достаётся обычный stdio-сервер, для них
   ничего не меняется.
-- **Node.js 20 или новее** — требование v2 MCP SDK, который умеет ревизию 2026-07-28. Это требование
-  к машине, где запускается сервер, а не к клиенту.
+- **Node.js 24 или новее** — требование к машине, где запускается сервер, а не к клиенту.
 
 ### Настройка
 

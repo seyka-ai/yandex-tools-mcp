@@ -43,7 +43,7 @@ cd packages/yandex-direct-mcp && npm publish
 ## Architecture
 
 ### Tech Stack
-- Node.js >= 18.0.0
+- Node.js >= 24.0.0
 - Bun package manager (monorepo workspaces)
 - Pure ES Modules (no TypeScript, no build step)
 - Biome for linting/formatting
@@ -89,6 +89,10 @@ All servers follow the same pattern:
 ### Key Implementation Details
 
 **yandex-search-mcp:**
+- The only package on the **v2 MCP SDK** (`@modelcontextprotocol/server`): `serveStdio(createServer)`
+  serves both the 2026-07-28 revision (`server/discover`, lets OpenCode `pool: true` share one process)
+  and 2025-era `initialize` clients; tool input schemas are explicit `z.object()`. The other four
+  servers are still on `@modelcontextprotocol/sdk` 1.x with `StdioServerTransport`
 - Parses XML responses from Yandex Search API
 - Auto-detects language (Cyrillic vs Latin) to choose search type
 - Extracts: position, url, domain, title, headline, passages, snippet, size, lang, cachedUrl
