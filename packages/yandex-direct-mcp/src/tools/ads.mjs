@@ -12,11 +12,11 @@ export function registerAdTools(server, client) {
       title: 'List Ads',
       description:
         'READ. Lists ads, optionally filtered by campaign or ad group, with their text and moderation status.',
-      inputSchema: {
+      inputSchema: z.object({
         campaign_ids: z.array(z.number()).optional().describe('Filter by campaign IDs'),
         adgroup_ids: z.array(z.number()).optional().describe('Filter by ad group IDs'),
         limit: z.number().min(1).max(1000).optional().describe('Max ads to return (default 100)'),
-      },
+      }),
     },
     async ({ campaign_ids, adgroup_ids, limit = 100 }) => {
       const SelectionCriteria = {};
@@ -42,7 +42,7 @@ export function registerAdTools(server, client) {
       title: 'Create Text Ad',
       description:
         'WRITE — creates a text ad in an ad group, optionally with an image (image_hash from upload-ad-image). Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1. New ads enter moderation.',
-      inputSchema: {
+      inputSchema: z.object({
         adgroup_id: z.number().describe('Ad group ID to add the ad to'),
         title: z.string().describe('Ad title (max 56 chars)'),
         text: z.string().describe('Ad body text (max 81 chars)'),
@@ -52,7 +52,7 @@ export function registerAdTools(server, client) {
           .string()
           .optional()
           .describe('AdImageHash of a REGULAR or WIDE image to show with the ad (see upload-ad-image)'),
-      },
+      }),
     },
     async ({ adgroup_id, title, text, href, title2, image_hash }) => {
       const textAd = {
@@ -76,12 +76,12 @@ export function registerAdTools(server, client) {
       title: 'Manage Ad State',
       description:
         'WRITE — changes an ad lifecycle state. moderate submits a draft for review; suspend/resume; archive/unarchive; delete removes it. Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1.',
-      inputSchema: {
+      inputSchema: z.object({
         ad_id: idSchema.describe('Ad ID (pass IDs above 2^53 as a string, exactly as listed)'),
         action: z
           .enum(['moderate', 'suspend', 'resume', 'archive', 'unarchive', 'delete'])
           .describe('Lifecycle action'),
-      },
+      }),
     },
     async ({ ad_id, action }) => {
       const result = await client.directRequest('ads', action, {

@@ -49,7 +49,7 @@ export function registerImageTools(server, client) {
         'WRITE — adds an image to the account image library and returns its AdImageHash, which create-text-ad takes as image_hash. ' +
         'Give exactly one of image_url or image_base64 (JPG/PNG/GIF, max 10 MB). Text ads need a REGULAR (1:1 to 4:3, 450–5000 px per side) ' +
         'or WIDE (16:9, at least 1080×607) image. Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1.',
-      inputSchema: {
+      inputSchema: z.object({
         name: z.string().min(1).max(255).describe('Name for the image in the library'),
         image_url: z.string().url().optional().describe('Public URL to download the image from'),
         image_base64: z
@@ -60,7 +60,7 @@ export function registerImageTools(server, client) {
           .enum(['AUTO', 'REGULAR', 'WIDE', 'FIXED_IMAGE'])
           .optional()
           .describe('Image type; AUTO (default) lets Direct detect it from the dimensions'),
-      },
+      }),
     },
     async ({ name, image_url, image_base64, type }) => {
       if (Boolean(image_url) === Boolean(image_base64)) {
@@ -80,14 +80,14 @@ export function registerImageTools(server, client) {
       title: 'List Ad Images',
       description:
         'READ. Lists images in the account image library with their AdImageHash, type, and whether an ad uses them.',
-      inputSchema: {
+      inputSchema: z.object({
         hashes: z.array(z.string()).optional().describe('Only these AdImageHash values'),
         associated: z
           .enum(['YES', 'NO'])
           .optional()
           .describe('YES = only images attached to an ad, NO = only unused images'),
         limit: z.number().min(1).max(10000).optional().describe('Max images to return (default 100)'),
-      },
+      }),
     },
     async ({ hashes, associated, limit = 100 }) => {
       const SelectionCriteria = {};

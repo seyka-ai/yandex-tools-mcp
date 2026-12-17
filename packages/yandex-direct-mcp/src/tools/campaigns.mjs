@@ -25,13 +25,13 @@ export function registerCampaignTools(server, client) {
     {
       title: 'List Campaigns',
       description: 'READ. Lists Yandex Direct campaigns with their type, state, status, and daily budget.',
-      inputSchema: {
+      inputSchema: z.object({
         states: z
           .array(z.enum(['ON', 'OFF', 'SUSPENDED', 'ENDED', 'CONVERTED', 'ARCHIVED']))
           .optional()
           .describe('Filter by campaign state'),
         limit: z.number().min(1).max(1000).optional().describe('Max campaigns to return (default 100)'),
-      },
+      }),
     },
     async ({ states, limit = 100 }) => {
       const SelectionCriteria = {};
@@ -50,9 +50,9 @@ export function registerCampaignTools(server, client) {
     {
       title: 'Get Campaign',
       description: 'READ. Returns details for a single campaign by ID.',
-      inputSchema: {
+      inputSchema: z.object({
         campaign_id: z.number().describe('Campaign ID'),
-      },
+      }),
     },
     async ({ campaign_id }) => {
       const result = await client.directRequest('campaigns', 'get', {
@@ -71,14 +71,14 @@ export function registerCampaignTools(server, client) {
       title: 'Create Campaign',
       description:
         'WRITE — creates a new text campaign. Defaults to the SANDBOX account; with YANDEX_DIRECT_LIVE=1 this creates a real campaign. Uses a manual (highest-position) search strategy with network serving off; tune later with update-campaign.',
-      inputSchema: {
+      inputSchema: z.object({
         name: z.string().describe('Campaign name'),
         start_date: z.string().optional().describe('Start date YYYY-MM-DD (default: today)'),
         daily_budget: z
           .number()
           .optional()
           .describe('Daily budget in account currency (e.g. rubles); converted to micro-units'),
-      },
+      }),
     },
     async ({ name, start_date, daily_budget }) => {
       const campaign = {
@@ -105,11 +105,11 @@ export function registerCampaignTools(server, client) {
       title: 'Update Campaign',
       description:
         'WRITE — updates a campaign name and/or daily budget. Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1.',
-      inputSchema: {
+      inputSchema: z.object({
         campaign_id: z.number().describe('Campaign ID'),
         name: z.string().optional().describe('New campaign name'),
         daily_budget: z.number().optional().describe('New daily budget in account currency (converted to micro-units)'),
-      },
+      }),
     },
     async ({ campaign_id, name, daily_budget }) => {
       const update = { Id: campaign_id };
@@ -126,10 +126,10 @@ export function registerCampaignTools(server, client) {
       title: 'Manage Campaign State',
       description:
         'WRITE — changes a campaign lifecycle state. suspend/resume pause or run it; archive/unarchive; delete removes it. Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1.',
-      inputSchema: {
+      inputSchema: z.object({
         campaign_id: z.number().describe('Campaign ID'),
         action: z.enum(['suspend', 'resume', 'archive', 'unarchive', 'delete']).describe('Lifecycle action'),
-      },
+      }),
     },
     async ({ campaign_id, action }) => {
       const result = await client.directRequest('campaigns', action, {

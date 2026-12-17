@@ -60,17 +60,21 @@ packages/
 │   │   ├── index.mjs                   # MCP server (5 tools)
 │   │   └── convert.mjs                 # Pure v2 wire-format conversion helpers
 │   └── test/
-│       └── conversions.test.mjs        # bun test for convert.mjs
+│       ├── conversions.test.mjs        # bun test for convert.mjs
+│       └── protocol.test.mjs
 ├── yandex-webmaster-mcp/
 │   ├── src/
 │   │   ├── index.mjs                   # MCP server (34 tools)
 │   │   └── auth.mjs                    # OAuth token exchange flow
 │   └── test/
-│       └── endpoints.test.mjs          # bun test
+│       ├── endpoints.test.mjs          # tools hit the documented upstream paths (mock API)
+│       └── protocol.test.mjs
 ├── yandex-metrika-mcp/
-│   └── src/
-│       ├── index.mjs                   # MCP server (44 tools)
-│       └── auth.mjs                    # OAuth token exchange flow
+│   ├── src/
+│   │   ├── index.mjs                   # MCP server (44 tools)
+│   │   └── auth.mjs                    # OAuth token exchange flow
+│   └── test/
+│       └── protocol.test.mjs
 └── yandex-direct-mcp/                  # Multi-file (unlike siblings): ~20 tools split by resource
     ├── src/
     │   ├── index.mjs                   # Thin entry: CLI dispatch, build client, register tool groups
@@ -81,22 +85,24 @@ packages/
     │   ├── ids.mjs                     # Exact int64 IDs: parseJson/toJson/idSchema
     │   └── tools/                      # campaigns, adgroups, ads, images, keywords, reports, account
     └── test/
-        └── ids.test.mjs                # bun test for ids.mjs
+        ├── ids.test.mjs                # bun test for ids.mjs
+        └── protocol.test.mjs
 ```
 
 ### MCP Protocol Pattern
-All servers register tools with Zod input schemas, serve over stdio, and return `text` content
-plus optional `structuredContent`. Two MCP SDK generations are in use:
-- **search**: v2 SDK (`@modelcontextprotocol/server`), `serveStdio(createServer)`, `z.object()` schemas
-- **wordstat, webmaster, metrika, direct**: v1 SDK (`@modelcontextprotocol/sdk`), `StdioServerTransport`
+All servers use the v2 MCP SDK (`@modelcontextprotocol/server`):
+1. Build the server in a `createServer()` factory that registers every tool with an explicit
+   `z.object()` input (and optional output) schema
+2. Start it with `serveStdio(createServer)`, which serves both the 2026-07-28 revision
+   (`server/discover`, lets OpenCode `pool: true` share one process) and 2025-era `initialize` clients
+3. Return `text` content plus optional `structuredContent`
+
+Each package has `test/protocol.test.mjs` (both protocol eras, tool count) using
+`@modelcontextprotocol/client` as a dev dependency.
 
 ### Key Implementation Details
 
 **yandex-search-mcp:**
-- The only package on the **v2 MCP SDK** (`@modelcontextprotocol/server`): `serveStdio(createServer)`
-  serves both the 2026-07-28 revision (`server/discover`, lets OpenCode `pool: true` share one process)
-  and 2025-era `initialize` clients; tool input schemas are explicit `z.object()`. The other four
-  servers are still on `@modelcontextprotocol/sdk` 1.x with `StdioServerTransport`
 - Parses XML responses from Yandex Search API
 - Auto-detects language (Cyrillic vs Latin) to choose search type
 - Extracts: position, url, domain, title, headline, passages, snippet, size, lang, cachedUrl

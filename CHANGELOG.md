@@ -9,8 +9,11 @@ and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### yandex-direct-mcp — 1.2.0
 
 #### Changed
+- Migrated to the v2 MCP SDK (`@modelcontextprotocol/server` 2.6.0, replacing
+  `@modelcontextprotocol/sdk`) and serves the 2026-07-28 MCP revision through `serveStdio`, so
+  clients that share one server process between directories (OpenCode's `pool: true`) can do so.
+  2025-era clients still connect through the same factory; tool names and input schemas are unchanged.
 - **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
-- `@modelcontextprotocol/sdk` 1.32.3.
 
 ### yandex-search-mcp — 1.4.0
 
@@ -24,20 +27,30 @@ and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 ### yandex-wordstat-mcp — 2.1.0
 
 #### Changed
+- Migrated to the v2 MCP SDK (`@modelcontextprotocol/server` 2.6.0, replacing
+  `@modelcontextprotocol/sdk`) and serves the 2026-07-28 MCP revision through `serveStdio`, so
+  clients that share one server process between directories (OpenCode's `pool: true`) can do so.
+  2025-era clients still connect through the same factory; tool names and input schemas are unchanged.
 - **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
-- `@modelcontextprotocol/sdk` 1.32.3.
 
 ### yandex-webmaster-mcp — 1.3.0
 
 #### Changed
+- Migrated to the v2 MCP SDK (`@modelcontextprotocol/server` 2.6.0, replacing
+  `@modelcontextprotocol/sdk`) and serves the 2026-07-28 MCP revision through `serveStdio`, so
+  clients that share one server process between directories (OpenCode's `pool: true`) can do so.
+  2025-era clients still connect through the same factory; tool names and input schemas are unchanged.
 - **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
-- `@modelcontextprotocol/sdk` 1.32.3.
+- `bun run test` now runs the existing endpoint tests and a new protocol test.
 
 ### yandex-metrika-mcp — 1.3.0
 
 #### Changed
+- Migrated to the v2 MCP SDK (`@modelcontextprotocol/server` 2.6.0, replacing
+  `@modelcontextprotocol/sdk`) and serves the 2026-07-28 MCP revision through `serveStdio`, so
+  clients that share one server process between directories (OpenCode's `pool: true`) can do so.
+  2025-era clients still connect through the same factory; tool names and input schemas are unchanged.
 - **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
-- `@modelcontextprotocol/sdk` 1.32.3.
 
 ## 2026-10-28 (later)
 

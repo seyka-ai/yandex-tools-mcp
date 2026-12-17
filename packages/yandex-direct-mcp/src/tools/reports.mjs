@@ -38,7 +38,7 @@ export function registerReportTools(server, client) {
       title: 'Get Statistics Report',
       description:
         'READ. Flexible Yandex Direct statistics: choose a report type and any mix of grouping fields and metrics. Costs are returned in account currency. Use date_from/date_to for a custom range, otherwise a preset range.',
-      inputSchema: {
+      inputSchema: z.object({
         report_type: z
           .enum(REPORT_TYPES)
           .optional()
@@ -56,7 +56,7 @@ export function registerReportTools(server, client) {
           .optional()
           .describe('Preset range when date_from/date_to are omitted (default LAST_30_DAYS)'),
         campaign_ids: z.array(z.number()).optional().describe('Restrict the report to these campaign IDs'),
-      },
+      }),
     },
     async ({ report_type, fields, date_from, date_to, date_range_type, campaign_ids }) => {
       const custom = Boolean(date_from && date_to);

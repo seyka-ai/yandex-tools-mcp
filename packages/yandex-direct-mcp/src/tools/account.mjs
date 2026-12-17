@@ -10,7 +10,7 @@ export function registerAccountTools(server, client) {
       title: 'Get Account Balance',
       description:
         'READ. Returns the advertising account balance and currency (via the Live v4 AccountManagement API, since v5 has no balance endpoint).',
-      inputSchema: {},
+      inputSchema: z.object({}),
     },
     async () => {
       const data = await client.liveV4Request('AccountManagement', { Action: 'Get', SelectionCriteria: {} });
@@ -36,10 +36,10 @@ export function registerAccountTools(server, client) {
       title: 'Get Geo Regions',
       description:
         'READ. Returns Yandex Direct geo-region IDs (for use as region_ids in create-adgroup). Cached per session; optionally filter by name.',
-      inputSchema: {
+      inputSchema: z.object({
         name: z.string().optional().describe('Case-insensitive substring to filter region names'),
         limit: z.number().min(1).max(500).optional().describe('Max regions to return (default 50)'),
-      },
+      }),
     },
     async ({ name, limit = 50 }) => {
       if (!regionsCache) {

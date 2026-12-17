@@ -12,11 +12,11 @@ export function registerKeywordTools(server, client) {
       title: 'List Keywords',
       description:
         'READ. Lists keywords with their current search and network bids (shown in account currency, converted from micro-units).',
-      inputSchema: {
+      inputSchema: z.object({
         adgroup_ids: z.array(z.number()).optional().describe('Filter by ad group IDs'),
         campaign_ids: z.array(z.number()).optional().describe('Filter by campaign IDs'),
         limit: z.number().min(1).max(1000).optional().describe('Max keywords to return (default 100)'),
-      },
+      }),
     },
     async ({ adgroup_ids, campaign_ids, limit = 100 }) => {
       const SelectionCriteria = {};
@@ -42,14 +42,14 @@ export function registerKeywordTools(server, client) {
       title: 'Add Keywords',
       description:
         'WRITE — adds keywords to an ad group. Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1. Optional starting bid applies to every keyword added.',
-      inputSchema: {
+      inputSchema: z.object({
         adgroup_id: z.number().describe('Ad group ID to add keywords to'),
         keywords: z.array(z.string()).min(1).describe('Keyword phrases to add'),
         bid: z
           .number()
           .optional()
           .describe('Starting search bid in account currency for each keyword (converted to micro-units)'),
-      },
+      }),
     },
     async ({ adgroup_id, keywords, bid }) => {
       const items = keywords.map((keyword) => {
@@ -68,7 +68,7 @@ export function registerKeywordTools(server, client) {
       title: 'Set Keyword Bids',
       description:
         'WRITE — sets search and/or network bids on keywords. Bids are given in account currency (e.g. rubles) and converted to micro-units. Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1 — check balance before raising bids on a live account.',
-      inputSchema: {
+      inputSchema: z.object({
         keyword_ids: z
           .array(idSchema)
           .min(1)
@@ -78,7 +78,7 @@ export function registerKeywordTools(server, client) {
           .number()
           .optional()
           .describe('Network/context bid in account currency (converted to micro-units)'),
-      },
+      }),
     },
     async ({ keyword_ids, bid, context_bid }) => {
       if (bid == null && context_bid == null) {
@@ -101,11 +101,11 @@ export function registerKeywordTools(server, client) {
       title: 'Set Negative Keywords',
       description:
         'WRITE — replaces the negative-keyword list on a campaign or ad group (existing negatives are overwritten). Affects the SANDBOX account unless YANDEX_DIRECT_LIVE=1.',
-      inputSchema: {
+      inputSchema: z.object({
         level: z.enum(['campaign', 'adgroup']).describe('Attach negatives to a campaign or an ad group'),
         id: z.number().describe('Campaign ID or ad group ID (matching level)'),
         negative_keywords: z.array(z.string()).describe('Negative keyword phrases (empty array clears them)'),
-      },
+      }),
     },
     async ({ level, id, negative_keywords }) => {
       const NegativeKeywords = { Items: negative_keywords };
