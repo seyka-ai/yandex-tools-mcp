@@ -4,14 +4,6 @@ All notable changes to the packages in this monorepo are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## Unreleased
-
-### yandex-metrika-mcp
-
-#### Changed
-- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
-- `@modelcontextprotocol/sdk` 1.32.3.
-
 ## 2026-12-17
 
 ### yandex-direct-mcp — 1.2.0
@@ -36,6 +28,12 @@ and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 - `@modelcontextprotocol/sdk` 1.32.3.
 
 ### yandex-webmaster-mcp — 1.3.0
+
+#### Changed
+- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
+- `@modelcontextprotocol/sdk` 1.32.3.
+
+### yandex-metrika-mcp — 1.3.0
 
 #### Changed
 - **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
