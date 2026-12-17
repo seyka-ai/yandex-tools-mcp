@@ -6,15 +6,6 @@ and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 
 ## Unreleased
 
-### yandex-search-mcp
-
-#### Changed
-- Migrated to the v2 MCP SDK (`@modelcontextprotocol/server` 2.6.0) and serves the 2026-07-28 MCP
-  revision through `serveStdio`, so clients that share one server process between directories —
-  OpenCode's `pool: true` — can do so. 2025-era clients still connect through the same factory
-  ([#9](https://github.com/seyka-ai/yandex-tools-mcp/pull/9), thanks @Yaski).
-- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
-
 ### yandex-wordstat-mcp
 
 #### Changed
@@ -40,6 +31,15 @@ and each package follows [Semantic Versioning](https://semver.org/spec/v2.0.0.ht
 #### Changed
 - **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
 - `@modelcontextprotocol/sdk` 1.32.3.
+
+### yandex-search-mcp — 1.4.0
+
+#### Changed
+- Migrated to the v2 MCP SDK (`@modelcontextprotocol/server` 2.6.0) and serves the 2026-07-28 MCP
+  revision through `serveStdio`, so clients that share one server process between directories —
+  OpenCode's `pool: true` — can do so. 2025-era clients still connect through the same factory
+  ([#9](https://github.com/seyka-ai/yandex-tools-mcp/pull/9), thanks @Yaski).
+- **Requires Node.js 24 or newer** (`engines.node >=24.0.0`, was `>=18`).
 
 ## 2026-10-28 (later)
 
